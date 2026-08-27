@@ -1,0 +1,32 @@
+[
+    {
+        "id": "logo",
+        "name": "WORLD COLA",
+        "image": "assets/img-6.png"
+    },
+    {
+        "id": "mali",
+        "name": "MADE IN MALI",
+        "image": "assets/img-1.png"
+    },
+    {
+        "id": "fresh",
+        "name": "FRAÎCHEUR",
+        "image": "assets/img-2.png"
+    },
+    {
+        "id": "local",
+        "name": "BUVEZ LOCAL",
+        "image": "assets/img-3.png"
+    },
+    {
+        "id": "spark",
+        "name": "PÉTILLANT",
+        "image": "assets/img-4.png"
+    },
+    {
+        "id": "taste",
+        "name": "LE GOÛT DE CHEZ NOUS",
+        "image": "assets/img-5.png"
+    }
+]

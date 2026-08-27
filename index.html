@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08752d"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="format-detection"
+        content="telephone=no"
+    >
+
+    <title>World Cola Mali</title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="form.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="app">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="hero">
+
+
+        <div class="brand">
+
+            <div class="brand-mark">
+
+                <img
+                    src="assets/back-logo.png"
+                    alt="World Cola Mali"
+                    width="100"
+                    height="100"
+                    draggable="false"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">
+                CHALLENGE MAOULOUD 2026
+            </p>
+
+
+            <h1>
+                JEU DE MEMOIRE WORLD COLA
+            </h1>
+
+
+            <div class="headline">
+
+                Trouve la paire de capsule avec
+                la mention “Gagnant” dans son centre
+
+            </div>
+
+
+            <p>
+
+                Retourne les cartes et trouve la paire de capsule
+                <strong>World Cola</strong>
+                ayant la mention
+                <strong>“Gagnant”</strong>,
+                avant la fin du chrono.
+
+                Bonne chance !
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="hero-bottle"
+            aria-hidden="true"
+        >
+
+            <img
+                src="assets/img.png"
+                alt="Bouteille World Cola Mali"
+                draggable="false"
+            >
+
+            <div class="splash"></div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         JEU
+    ====================================== -->
+
+    <section class="game-layout">
+
+
+        <!-- PLATEAU -->
+
+        <div class="board-wrap">
+
+            <div
+                id="board"
+                class="board"
+                aria-label="Jeu de mémoire"
+            ></div>
+
+        </div>
+
+
+
+        <!-- PANNEAU -->
+
+        <aside class="panel">
+
+
+            <button
+                id="startBtn"
+                class="btn"
+                type="button"
+            >
+                COMMENCER
+            </button>
+
+
+
+            <div class="instructions">
+
+                <h2>
+                    COMMENT JOUER ?
+                </h2>
+
+
+                <p>
+                    🔄 Retourne les cartes par paires
+                </p>
+
+
+                <p>
+                    🥤 Associe la paire de capsule contenant
+                    la mention “Gagnant” dans son centre
+                </p>
+
+
+                <p>
+                    ⏲️ Tu disposes de
+                    <strong>45</strong>
+                    secondes pour y arriver.
+                </p>
+
+            </div>
+
+
+
+            <!-- TEMPS -->
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    TEMPS RESTANT
+                </span>
+
+                <strong id="timer">
+                    00:45
+                </strong>
+
+            </div>
+
+
+
+            <!-- COUPS -->
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    COUPS
+                </span>
+
+                <strong id="moves">
+                    0
+                </strong>
+
+            </div>
+
+
+
+            <!-- PAIRE -->
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    PAIRE WORLD COLA
+                </span>
+
+                <strong id="pairStatus">
+                    0 / 1
+                </strong>
+
+            </div>
+
+
+        </aside>
+
+    </section>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <span>
+            ©️ DFA Communication
+        </span>
+
+        <span>•</span>
+
+        <span>
+            LE GOÛT DE CHEZ NOUS
+        </span>
+
+        <span>•</span>
+
+        <span>
+            SOUTENONS LE LOCAL
+        </span>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- ==========================================
+     POPUP RESULTAT
+========================================== -->
+
+<div
+    id="overlay"
+    class="overlay hidden"
+>
+
+
+    <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resultTitle"
+    >
+
+
+        <div
+            id="resultIcon"
+            class="result-icon"
+        >
+            🏆
+        </div>
+
+
+        <h2 id="resultTitle">
+            BRAVO !
+        </h2>
+
+
+        <p id="resultText">
+            Tu as trouvé la paire World Cola !
+        </p>
+
+
+        <div
+            id="resultTime"
+            class="result-time"
+        ></div>
+
+
+
+        <!-- FORMULAIRE GAGNANT -->
+
+        <div
+            id="winnerForm"
+            class="winner-form hidden"
+        >
+
+
+            <h3>
+                🎁 FÉLICITATIONS !
+            </h3>
+
+
+            <p>
+                Remplis tes informations
+                pour enregistrer ton gain.
+            </p>
+
+
+
+            <input
+                type="text"
+                id="winnerName"
+                name="nom"
+                placeholder="Nom et prénom"
+                maxlength="150"
+                autocomplete="name"
+                required
+            >
+
+
+
+            <input
+                type="tel"
+                id="winnerPhone"
+                name="telephone"
+                placeholder="Téléphone (8 chiffres)"
+                maxlength="8"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                autocomplete="tel"
+                required
+            >
+
+
+
+            <button
+                id="saveWinnerBtn"
+                class="btn"
+                type="button"
+            >
+                ENREGISTRER MON GAIN
+            </button>
+
+
+            <p
+                id="saveMessage"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+
+        </div>
+
+
+
+        <button
+            id="playAgainBtn"
+            class="btn"
+            type="button"
+        >
+            RETOUR
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="script.js"
+    defer
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+.winner-form {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(0, 0, 0, .18);
+  border-radius: 18px;
+}
+
+.winner-form h3 {
+  margin: 0 0 8px;
+  color: #ffe000;
+  font-size: 22px;
+}
+
+.winner-form p {
+  font-size: 13px;
+  margin: 8px 0 15px;
+}
+
+.winner-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-radius: 10px;
+  font-family: Montserrat, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.winner-form input:focus {
+  border-color: #ffd200;
+}
+
+.winner-form .btn {
+  width: 100%;
+}
+
+#saveMessage {
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+#saveMessage.success {
+  color: #b8ffb8;
+}
+
+#saveMessage.error {
+  color: #ffb0b0;
+}
+
+#playAgainBtn {
+  margin-top: 15px;
+}
